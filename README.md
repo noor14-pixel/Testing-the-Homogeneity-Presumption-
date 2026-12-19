@@ -23,7 +23,8 @@ from the under-five questionnaire, merged with their
 household record and their mother's or caregiver's record (keys HH1, HH2 and LN). The variables
 used in the analysis are the eleven discipline items, the three literacy and numeracy items
 (EC6 to EC8) and the Learning Index built from them, the controls listed in the article, and the
-MICS child weight (`chweight`). Place `help_me.dta` in the same folder as the scripts.
+MICS child weight (`chweight`). The code that built `help_me.dta` from the original MICS files is not
+included; the analysis starts from this file. Place `help_me.dta` in the same folder as the scripts.
 
 The estimation sample is the 15,590 children with complete data on the model variables
 (15,460 for the specifications with the added controls). Children are selected by MICS on age in
