@@ -1,12 +1,12 @@
 """
-Homogeneity tests for the Punjab MICS 2017-18 child discipline module.
+Homogeneity tests with each literacy and numeracy item as the outcome.
 
 Reproduces (1) the main Wald tests in the ordered logit for the Learning Index
 (violent items 35.87 on 7 df; three-domain 21.95 on 8 df; psychological p = 0.897)
 and (2) the same tests with each ECDI item (EC6 letters, EC7 words, EC8 numbers)
-as a separate binary outcome in a logit (Online Resource 1, Section S13, Table S21).
+as a separate binary outcome in a logit (Supplementary Material, Section S13, Table S21).
 
-Usage:   python replicate_item_tests.py --data help_me.dta --out item_results.json
+Usage:   python item_level_outcomes.py --data help_me.dta --out item_results.json
 Requires: numpy, pandas, scipy (no statsmodels). Runs in a few seconds.
 Standard errors are clustered on the PSU with a small-sample factor of G/(G-1).
 """

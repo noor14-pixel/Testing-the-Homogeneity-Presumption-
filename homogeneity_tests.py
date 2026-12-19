@@ -1,62 +1,19 @@
 #!/usr/bin/env python3
-"""
-aggregation_test.py
-====================================================================
-Reproducible replication and aggregation test for:
-  "When Discipline Is Not One Behavior" (Punjab MICS 2017-18)
+"""Homogeneity tests for the conventional discipline aggregates (main-text Table 4).
 
-WHAT THIS SCRIPT DOES, IN ORDER
---------------------------------------------------------------------
-STEP 0   Load help_me.dta and build the analysis variables.
-STEP 1   Fit the baseline 11-practice ordered logit exactly as in
-         final_final_sproj.do (`ologit ... vce(cluster HH1)`,
-         UNWEIGHTED, clustered on HH1). This reproduces Table 2 of
-         the manuscript. The script checks the reproduced AMEs
-         against the published Table 2 values and prints PASS/FAIL
-         for each one, on purpose, so a silent numerical drift can
-         never be mistaken for a validated replication.
-STEP 2   Build the conventional aggregate discipline measures
-         (a single "any violent discipline" binary, and the
-         3-domain non-violent / psychological / physical grouping)
-         and re-fit the identical specification with the 11
-         practices replaced by each aggregate.
-STEP 3   Run Wald tests, using the cluster-robust covariance matrix
-         from the Step 1 (11-practice) model, of the restriction
-         that practices within a grouping share a single
-         coefficient. This is the formal version of "aggregation
-         throws away information."
-STEP 4   Print a summary table matching Table 3 of the manuscript.
+1. Fits the ordered logit of the Learning Index on the eleven practices and the
+   controls (unweighted, standard errors clustered on HH1), as in
+   ordered_logit.do, and checks the average marginal effects against Table 3.
+2. Re-fits the same model with the practices replaced by the conventional
+   aggregates (any violent discipline; the three domains).
+3. Computes cluster-robust Wald tests that the practices in each category share
+   one coefficient, using the covariance matrix of the eleven-practice model.
 
-REQUIREMENTS
---------------------------------------------------------------------
-Python 3.9+, numpy, scipy, pandas (pandas can read .dta directly;
-no Stata license or pyreadstat needed).
+The main estimates are unweighted. For the survey-weighted version, see
+robustness_tests.py.
 
-USAGE
---------------------------------------------------------------------
-    python3 aggregation_test.py /path/to/help_me.dta
-
-If no path is given, it looks for help_me.dta in the current
-directory.
-
-WHAT THIS SCRIPT DELIBERATELY DOES NOT DO
---------------------------------------------------------------------
-- It does not apply sampling weights. The original do-file specification
-  has no [pw=] and no svyset; this is confirmed by the fact that the
-  UNWEIGHTED replication below reproduces the published Table 2 to the
-  decimal, while re-weighting by chweight does not. If you want the
-  survey-weighted version instead, multiply the log-likelihood
-  contributions by chweight in `negloglik()` below (marked with a
-  comment) and re-run; expect materially different coefficients
-  (e.g. explain_behaviour AME moves from about -3.90 to about -2.79).
-- It does not implement the "beta_aggregate = sum of w_k * beta_k"
-  formalization some external advice suggested. That identity holds
-  for OLS with a linear aggregate; it does not hold here, because (a)
-  the model is an ordered logit (nonlinear MLE, no such closed form)
-  and (b) the conventional aggregate is a binary OR of dummies, not a
-  linear sum, even under OLS. The Wald test in STEP 3 is the correct,
-  rigorous substitute and is what the manuscript actually reports.
-====================================================================
+Usage: python3 homogeneity_tests.py [help_me.dta]
+Requires numpy, scipy and pandas.
 """
 
 import sys
@@ -69,7 +26,7 @@ from scipy.stats import norm, chi2
 warnings.filterwarnings("ignore")
 
 # ------------------------------------------------------------------
-# Variable lists (must match final_final_sproj.do exactly)
+# Variable lists (must match ordered_logit.do exactly)
 # ------------------------------------------------------------------
 DISC = [
     "take_away_privileges", "explain_behaviour", "shook_child",
@@ -85,7 +42,7 @@ OUTCOME = "learning_score"
 CLUSTER = "HH1"
 WEIGHT = "chweight"  # present in the data but NOT used by default; see docstring
 
-# Published Table 2 values (Cat0 = P(no skills), Cat3 = P(all 3 skills)),
+# Published Table 3 values (Cat0 = P(no skills), Cat3 = P(all 3 skills)),
 # in percentage points, used only to self-check the replication in STEP 1.
 TABLE2_CHECK = {
     "explain_behaviour":      (-3.90, 2.24),
@@ -94,7 +51,7 @@ TABLE2_CHECK = {
     "name_calling_dumb_lazy": ( 3.37, -1.94),
     "spanked_hit_slapped":    ( 1.48, -0.85),
 }
-TOL = 0.05  # percentage points; replication must match published Table 2 within this
+TOL = 0.05  # percentage points; replication must match published Table 3 within this
 
 
 # ------------------------------------------------------------------
@@ -248,7 +205,7 @@ def wald_equal_coefs(fit, varnames_or_groups, label):
     """
     Wald test of H0: all coefficients within each group are equal to one
     another, using the cluster-robust covariance from `fit`. This is the
-    formal aggregation-restriction test (Table 3, Panel C).
+    formal aggregation-restriction test (Table 4, Panel C).
 
     Pass a single flat list (e.g. PSYCH) to test that ALL items in that
     one list share a coefficient (a chain of pairwise-adjacent equality
@@ -328,7 +285,7 @@ def main(path):
         print(f"  prevalence {c:26s} {df[c].mean()*100:5.1f}%")
 
     print("\n" + "=" * 78)
-    print("STEP 1: Baseline 11-practice ordered logit (replicates Table 2)")
+    print("STEP 1: Baseline 11-practice ordered logit (replicates Table 3)")
     print("=" * 78)
     xcols = DISC + CTRL
     fit11 = fit_ordered_logit(df, xcols, CLUSTER)
@@ -340,7 +297,7 @@ def main(path):
         pv = 2 * (1 - norm.cdf(abs(z)))
         print(f"{name:26s}{b:9.4f}{se:9.4f}{z:8.2f}{pv:8.3f}")
 
-    print("\nValidation against published Table 2 (AMEs, percentage points):")
+    print("\nValidation against published Table 3 (AMEs, percentage points):")
     all_pass = True
     for name, (cat0_pub, cat3_pub) in TABLE2_CHECK.items():
         ame = ame_binary(fit11, name)
@@ -356,7 +313,7 @@ def main(path):
         sys.exit(1)
 
     print("\n" + "=" * 78)
-    print("STEP 2: Aggregate specifications (Table 3, Panel A)")
+    print("STEP 2: Aggregate specifications (Table 4, Panel A)")
     print("=" * 78)
     specs = {
         "any_violent (single binary)": ["any_violent"],
@@ -376,7 +333,7 @@ def main(path):
             print(f"{name:22s}{b:9.4f}{se:9.4f}{z:8.2f}{pv:8.3f}{ame[0]:10.2f}{ame[-1]:10.2f}")
 
     print("\n" + "=" * 78)
-    print("STEP 3: Wald tests of the aggregation restriction (Table 3, Panel C)")
+    print("STEP 3: Wald tests of the aggregation restriction (Table 4, Panel C)")
     print("(covariance matrix from the Step 1 eleven-practice model)")
     print("=" * 78)
     wald_equal_coefs(fit11, VIOLENT, "All 8 violent items share one coefficient")
@@ -404,7 +361,7 @@ def main(path):
         print(f"  {label:32s} Cat0 range: [{min(cat0s):6.2f}, {max(cat0s):6.2f}]   "
               f"Cat3 range: [{min(cat3s):6.2f}, {max(cat3s):6.2f}]")
 
-    print("\nDone. These numbers are what Section 5.2 / Table 3 of the manuscript report.")
+    print("\nDone. These numbers are what Section 5.2 / Table 4 of the manuscript report.")
 
 
 if __name__ == "__main__":
