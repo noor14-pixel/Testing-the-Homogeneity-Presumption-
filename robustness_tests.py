@@ -1,39 +1,21 @@
 #!/usr/bin/env python3
-"""
-replicate_all_tests.py
-====================================================================
-One self-contained script that replicates every additional test run on
-the Punjab MICS 2017-18 discipline / early-learning paper:
+"""Robustness checks for the Wald tests (Section 5.5; Supplementary Section S7).
 
-  PART 1  Baseline 11-practice ordered logit (unweighted, clustered on HH1)
-          + cluster-robust Wald homogeneity tests. Checked against the
-          manuscript values (35.87 and 21.95).
-  PART 2  Nested additive count-index models and likelihood-ratio tests
-          against the practice-level model (+ AIC / BIC).
-  PART 3  Survey-weighted (chweight) robustness of the Wald tests and AMEs.
-  PART 4  Belief, perceived child aggression and stimulation resources
-          added to the outcome model: Wald tests and AMEs, unweighted and
-          weighted, base vs extended on the SAME sample.
+Part 1  Baseline eleven-practice ordered logit and cluster-robust Wald tests,
+        checked against the published values (35.87 and 21.95).
+Part 2  Nested additive count models and likelihood-ratio tests.
+Part 3  Survey-weighted estimates (MICS child weight).
+Part 4  Caregiver belief, perceived child aggression and stimulation resources
+        added to the outcome model, unweighted and weighted, compared with the
+        baseline on the same sample.
 
-REQUIREMENTS
-  Python 3.9+, numpy, pandas, scipy. No Stata or statsmodels needed.
+Wald tests use the cluster-robust covariance (clusters = HH1) and test equality
+of the latent-index coefficients. Likelihood-ratio tests use non-clustered
+likelihoods. The other Python scripts import the data preparation and model
+functions from this file.
 
-USAGE
-  python3 replicate_all_tests.py /path/to/help_me.dta
-  (defaults to ./help_me.dta). A CSV of all Wald tests is written to
-  ./wald_results.csv.
-
-NOTES
-  * Wald tests use the cluster-robust covariance (cluster = HH1) and test
-    equality of LATENT-INDEX coefficients, as in the manuscript.
-  * Likelihood-ratio tests and AIC/BIC use NON-clustered likelihoods (a
-    clustered fit has only a pseudo-likelihood). The cluster-robust Wald
-    test remains the primary inferential test.
-  * Weighted fits maximise a pseudo-likelihood with chweight (rescaled to
-    mean 1) and use the sandwich covariance clustered on HH1.
-  * Variable codings for the added controls assume the standard MICS
-    coding already decoded in the .dta (yes/no labels); see build_data().
-====================================================================
+Usage: python3 robustness_tests.py [help_me.dta]
+Requires numpy, pandas and scipy. Writes wald_results.csv.
 """
 import sys
 import warnings
