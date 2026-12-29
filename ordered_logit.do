@@ -118,7 +118,7 @@ graph export "figure_ologit_margins_disciplinary_final_final.png", replace width
 * ============================================================================
 
 gologit2 learning_score poor second middle fourth ///
-    Rural Higher Secondary Primary Female cage cdisability ///
+    Rural Higher Secondary Middle Primary Female cage cdisability ///
     take_away_privileges explain_behaviour shook_child shouted_yelled_child gave_something_else ///
     spanked_hit_slapped hit_bottom_with_item name_calling_dumb_lazy hit_face_head_ears ///
     hit_hand_arm_leg beat_as_hard_one_could school, vce(cluster HH1) autofit
@@ -127,7 +127,7 @@ gologit2 learning_score poor second middle fourth ///
 
 * Export generalized logit results
 esttab using "table_gologit_coefficients_final_final.tex", replace ///
-    b se star(* 0.05 ** 0.01 *** 0.001) ///
+    b se star(* 0.1 ** 0.05 *** 0.01) ///
     title("Generalized Ordered Logit: Learning Score") ///
     label booktabs
 
@@ -136,7 +136,7 @@ margins, dydx(*)
 estpost margins, dydx(*)
 esttab using "table_gologit_margins_all_final_final.tex", replace ///
      cells("b(star) se(par)") ///
-    star(* 0.05 ** 0.01 *** 0.001) ///
+    star(* 0.1 ** 0.05 *** 0.01) ///
     title("Marginal Effects: Generalized Ordered Logit") ///
     label booktabs
 	
@@ -183,7 +183,6 @@ estat icc
 esttab using "table_meologit_icc_final_final.tex", replace ///
     title("Intraclass Correlation: Mixed-Effects Model") ///
     label booktabs
-/// something wrong is happening here why am i getting the sameresults lik ein simple ordered logit . please someone try this on their l;aptop
 * Marginal effects for disciplinary actions in mixed model
 margins, dydx(take_away_privileges explain_behaviour shook_child shouted_yelled_child gave_something_else ///   
     spanked_hit_slapped hit_bottom_with_item name_calling_dumb_lazy hit_face_head_ears ///
@@ -208,19 +207,5 @@ marginsplot, horizontal ///
     xsize(8) ysize(6)
 graph export "figure_meologit_margins_disciplinary_final_final.png", replace width(2000) height(1500)
 
-* ============================================================================
-* COMPARISON TABLE: ALL MODELS// Not valid
-* ============================================================================
-
-* Store estimates for comparison
-estimates store ologit_model
-estimates store gologit_model  
-estimates store meologit_model
-
-* Create comparison table
-esttab ologit_model gologit_model meologit_model using "table_model_comparison.tex", replace ///
-    b se star(* 0.05 ** 0.01 *** 0.001) ///
-    title("Comparison of Ordered Logit Models") ///
-    label booktabs mtitle("Ordered Logit" "Generalized OL" "Mixed-Effects OL")
 ****************************************************************************Verify the Random Forest Results Add Interaction Term**************************************************************
 //Adding Interaction Term to the normal oredered logit formula Domestic Violence * Disciplinary Action   Parents Belief about Discipline * Disciplinary Action 

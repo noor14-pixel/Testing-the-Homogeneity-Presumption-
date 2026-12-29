@@ -34,7 +34,7 @@ years (3 or 4); age in months, computed from the dates of birth and interview, r
 ## Software
 
 - Stata with `estout` and `gologit2` (`ssc install estout`, `ssc install gologit2`)
-- Python 3.12 with numpy, pandas and scipy; `random_forests.ipynb` also needs scikit-learn,
+- Python 3.12 with numpy, pandas and scipy (`generalized_ordered_logit.py` also needs matplotlib); `random_forests.ipynb` also needs scikit-learn,
   imbalanced-learn, matplotlib, seaborn and graphviz
 
 ## Files and what they reproduce
@@ -43,6 +43,7 @@ years (3 or 4); age in months, computed from the dates of birth and interview, r
 | --- | --- |
 | `descriptives.py` | Table 2 (descriptive statistics) |
 | `ordered_logit.do` | Table 3 and Fig. 1 (ordered logit, average marginal effects); Tables S2-S4 and Fig. S6 (generalized ordered logit) |
+| `generalized_ordered_logit.py` | Tables S3 and S4 and Fig. S6: Python version of the generalized ordered logit in `ordered_logit.do`; draws the published Fig. S6 |
 | `homogeneity_tests.py` | Table 4 (aggregate versus practice-level codings, Wald tests of homogeneity) |
 | `robustness_tests.py` | Section 5.5 and Section S7: survey weights, added controls, count models (Tables S8-S13). Also holds the data preparation and model functions used by the other Python scripts |
 | `antecedent_profiles.py` | Table 5 and Sections S8 and S11: stacked logits, equality tests and the proportionality test (Tables S14, S16, S17) |
@@ -50,13 +51,14 @@ years (3 or 4); age in months, computed from the dates of birth and interview, r
 | `division_dispersion_cv.py` | Tables S18 and S19: division effects, size of the heterogeneity, cross-validated fit |
 | `item_level_outcomes.py` | Section S13: tests with each literacy and numeracy item as the outcome (Table S21) |
 | `simulation_size_power.py` | Section S12: size and power of the Wald test (Table S20) |
-| `random_forests.ipynb` | Sections S5, S6 and S9: exploratory Random Forests (Tables S5-S7 and S15, Figs. S7-S9) |
+| `random_forests.ipynb` | Sections S5 and S9: exploratory Random Forests (Tables S5 and S15, Figs. S7-S9). The Leave-One-Covariate-Out analysis (Section S6, Tables S6 and S7) is not included |
 
 ## How to run
 
 ```
 python3 descriptives.py
 stata -b do ordered_logit.do
+python3 generalized_ordered_logit.py help_me.dta
 python3 homogeneity_tests.py
 python3 robustness_tests.py
 python3 antecedent_profiles.py
