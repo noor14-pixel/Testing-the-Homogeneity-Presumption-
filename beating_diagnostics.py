@@ -1,7 +1,7 @@
 """Diagnostics for the beating estimate and the psychological-physical contrast
 (Supplementary Section S10).
 
-Usage: python3 beating_diagnostics.py [help_me.dta]
+Usage: python3 beating_diagnostics.py [mics_punjab_analysis.dta]
 """
 import sys
 import numpy as np
@@ -84,4 +84,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "help_me.dta")
+    main(sys.argv[1] if len(sys.argv) > 1 else "mics_punjab_analysis.dta")

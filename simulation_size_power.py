@@ -3,9 +3,9 @@ Size-and-power simulation for the cluster-robust Wald homogeneity test
 (Punjab MICS 2017-18, child discipline and Learning Index).
 
 Usage:
-    python simulation_size_power.py --data help_me.dta --check
-    python simulation_size_power.py --data help_me.dta --reps-scale 0.1 --out quick.jsonl
-    python simulation_size_power.py --data help_me.dta --out results.jsonl
+    python simulation_size_power.py --data mics_punjab_analysis.dta --check
+    python simulation_size_power.py --data mics_punjab_analysis.dta --reps-scale 0.1 --out quick.jsonl
+    python simulation_size_power.py --data mics_punjab_analysis.dta --out results.jsonl
 
 Requires: numpy, pandas, scipy (no statsmodels needed).
 --check only verifies that the baseline reproduces Table 4 (violent items 35.87 on 7 df,
@@ -18,7 +18,7 @@ import numpy as np, pandas as pd
 from scipy import stats
 
 ap=argparse.ArgumentParser()
-ap.add_argument('--data',default='help_me.dta'); ap.add_argument('--out',default='results.jsonl')
+ap.add_argument('--data',default='mics_punjab_analysis.dta'); ap.add_argument('--out',default='results.jsonl')
 ap.add_argument('--reps-scale',type=float,default=1.0); ap.add_argument('--check',action='store_true')
 ap.add_argument('--seed',type=int,default=20261012)
 ARGS=ap.parse_args()

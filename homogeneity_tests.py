@@ -12,7 +12,7 @@
 The main estimates are unweighted. For the survey-weighted version, see
 robustness_tests.py.
 
-Usage: python3 homogeneity_tests.py [help_me.dta]
+Usage: python3 homogeneity_tests.py [mics_punjab_analysis.dta]
 Requires numpy, scipy and pandas.
 """
 
@@ -365,5 +365,5 @@ def main(path):
 
 
 if __name__ == "__main__":
-    data_path = sys.argv[1] if len(sys.argv) > 1 else "help_me.dta"
+    data_path = sys.argv[1] if len(sys.argv) > 1 else "mics_punjab_analysis.dta"
     main(data_path)

@@ -7,7 +7,7 @@ cluster, so the covariance matrix includes the cross-practice terms. The script
 then runs (a) Wald tests of equal coefficients across practices and (b) a
 rank-one (proportionality) test fitted by minimum distance.
 
-Usage: python3 antecedent_profiles.py [help_me.dta]
+Usage: python3 antecedent_profiles.py [mics_punjab_analysis.dta]
 Writes profile_homogeneity_wald.csv, table_s16_coefficients.csv and
 table_s17_proportionality.csv.
 """
@@ -113,4 +113,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "help_me.dta")
+    main(sys.argv[1] if len(sys.argv) > 1 else "mics_punjab_analysis.dta")

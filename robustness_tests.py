@@ -14,7 +14,7 @@ of the latent-index coefficients. Likelihood-ratio tests use non-clustered
 likelihoods. The other Python scripts import the data preparation and model
 functions from this file.
 
-Usage: python3 robustness_tests.py [help_me.dta]
+Usage: python3 robustness_tests.py [mics_punjab_analysis.dta]
 Requires numpy, pandas and scipy. Writes wald_results.csv.
 """
 import sys
@@ -266,4 +266,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "help_me.dta")
+    main(sys.argv[1] if len(sys.argv) > 1 else "mics_punjab_analysis.dta")
