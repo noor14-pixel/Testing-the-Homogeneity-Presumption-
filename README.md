@@ -18,13 +18,13 @@ The microdata are not included, because UNICEF's terms of use do not allow redis
 - Access: the data can be requested free of charge from UNICEF's MICS programme
   (https://mics.unicef.org) after registering.
 
-All scripts read one analysis file, `help_me.dta`. It contains 15,739 children aged 3 to 4 years
+All scripts read one analysis file, `mics_punjab_analysis.dta`. It contains 15,739 children aged 3 to 4 years
 from the under-five questionnaire, merged with their
 household record and their mother's or caregiver's record (keys HH1, HH2 and LN). The variables
 used in the analysis are the eleven discipline items, the three literacy and numeracy items
 (EC6 to EC8) and the Learning Index built from them, the controls listed in the article, and the
-MICS child weight (`chweight`). The code that built `help_me.dta` from the original MICS files is not
-included; the analysis starts from this file. Place `help_me.dta` in the same folder as the scripts.
+MICS child weight (`chweight`). The code that built `mics_punjab_analysis.dta` from the original MICS files is not
+included; the analysis starts from this file. Place `mics_punjab_analysis.dta` in the same folder as the scripts.
 
 The estimation sample is the 15,590 children with complete data on the model variables
 (15,460 for the specifications with the added controls). Children are selected by MICS on age in
@@ -58,14 +58,14 @@ years (3 or 4); age in months, computed from the dates of birth and interview, r
 ```
 python3 descriptives.py
 stata -b do ordered_logit.do
-python3 generalized_ordered_logit.py help_me.dta
+python3 generalized_ordered_logit.py mics_punjab_analysis.dta
 python3 homogeneity_tests.py
 python3 robustness_tests.py
 python3 antecedent_profiles.py
 python3 beating_diagnostics.py
 python3 division_dispersion_cv.py
-python3 item_level_outcomes.py --data help_me.dta --out item_results.json
-python3 simulation_size_power.py --data help_me.dta --out results.jsonl
+python3 item_level_outcomes.py --data mics_punjab_analysis.dta --out item_results.json
+python3 simulation_size_power.py --data mics_punjab_analysis.dta --out results.jsonl
 ```
 
 Then open `random_forests.ipynb` in Jupyter and run all cells.

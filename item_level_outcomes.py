@@ -6,7 +6,7 @@ Reproduces (1) the main Wald tests in the ordered logit for the Learning Index
 and (2) the same tests with each ECDI item (EC6 letters, EC7 words, EC8 numbers)
 as a separate binary outcome in a logit (Supplementary Material, Section S13, Table S21).
 
-Usage:   python item_level_outcomes.py --data help_me.dta --out item_results.json
+Usage:   python item_level_outcomes.py --data mics_punjab_analysis.dta --out item_results.json
 Requires: numpy, pandas, scipy (no statsmodels). Runs in a few seconds.
 Standard errors are clustered on the PSU with a small-sample factor of G/(G-1).
 """
@@ -15,7 +15,7 @@ import numpy as np, pandas as pd
 from scipy import stats
 
 ap=argparse.ArgumentParser()
-ap.add_argument('--data',default='help_me.dta'); ap.add_argument('--out',default='item_results.json')
+ap.add_argument('--data',default='mics_punjab_analysis.dta'); ap.add_argument('--out',default='item_results.json')
 ARGS=ap.parse_args()
 
 # ---------------- data ----------------

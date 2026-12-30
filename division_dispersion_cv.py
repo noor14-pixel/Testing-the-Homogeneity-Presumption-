@@ -1,7 +1,7 @@
 """Division effects, size of the heterogeneity and out-of-sample fit
 (Supplementary Tables S18 and S19).
 
-Usage: python3 division_dispersion_cv.py [help_me.dta]
+Usage: python3 division_dispersion_cv.py [mics_punjab_analysis.dta]
 Cross-validation is grouped by cluster: five folds, repeated three times.
 """
 import sys
@@ -64,4 +64,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "help_me.dta")
+    main(sys.argv[1] if len(sys.argv) > 1 else "mics_punjab_analysis.dta")

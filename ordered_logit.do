@@ -3,10 +3,10 @@
 * Ordered logit of the Learning Index on the eleven disciplinary practices,
 * average marginal effects (main-text Table 3 and Fig. 1), generalized ordered
 * logit robustness check (Supplementary Tables S3-S4, Fig. S6).
-* Input: help_me.dta, the analysis file built from the Punjab MICS 2017-18
-* microdata (see README.md). Run from the folder that contains help_me.dta.
+* Input: mics_punjab_analysis.dta, the analysis file built from the Punjab MICS 2017-18
+* microdata (see README.md). Run from the folder that contains mics_punjab_analysis.dta.
 * ============================================================================
-use "help_me.dta", clear
+use "mics_punjab_analysis.dta", clear
 
 * ============================================================================
 * VARIABLE LABELS FOR BETTER INTERPRETATION
